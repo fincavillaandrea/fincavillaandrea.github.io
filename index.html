@@ -25,7 +25,17 @@
     </style>
 <link rel="stylesheet" href="/index.css">
 </head>
-<body class="bg-stone-50 text-stone-900 overflow-x-hidden">
+<body class="bg-stone-50 text-stone-900 overflow-x-hidden overflow-hidden">
+
+    <!-- Modal Evento Principal -->
+    <div id="evento-principal-modal" role="dialog" aria-modal="true" aria-label="Evento principal Finca Villa Andrea" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-6 transition-opacity duration-300 opacity-100">
+        <div class="relative flex flex-col items-end max-w-[92vw] max-h-[92vh]">
+            <button id="cerrar-evento-modal" type="button" aria-label="Cerrar evento principal" class="mb-2.5 flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-stone-900 hover:bg-[#c5a059] hover:text-white shadow-xl transition-all duration-200 hover:scale-105 cursor-pointer">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <img src="https://ik.imagekit.io/sio0ldtn8/Finca%20Villa%20Andrea/WhatsApp%20Image%202026-12-25%20at%206.43.55%20PM.jpeg" alt="Evento principal Finca Villa Andrea" class="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-2xl shadow-2xl border border-white/10">
+        </div>
+    </div>
 
     <!-- Navegación -->
     <header class="fixed w-full z-50 bg-white/90 backdrop-blur-md text-stone-900 shadow-sm">
@@ -466,6 +476,34 @@
         const mobileMenu = document.getElementById('mobile-menu');
         menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         document.querySelectorAll('#mobile-menu a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        const eventoModal = document.getElementById('evento-principal-modal');
+        const cerrarEventoBtn = document.getElementById('cerrar-evento-modal');
+
+        function cerrarEventoModal() {
+            if (!eventoModal || eventoModal.classList.contains('hidden')) return;
+            eventoModal.classList.add('opacity-0');
+            document.body.classList.remove('overflow-hidden');
+            setTimeout(() => {
+                eventoModal.classList.add('hidden');
+            }, 300);
+        }
+
+        if (cerrarEventoBtn) {
+            cerrarEventoBtn.addEventListener('click', cerrarEventoModal);
+        }
+        if (eventoModal) {
+            eventoModal.addEventListener('click', (e) => {
+                if (e.target === eventoModal) {
+                    cerrarEventoModal();
+                }
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                cerrarEventoModal();
+            }
+        });
     </script>
 <script type="module" src="/index.tsx"></script>
 </body>
